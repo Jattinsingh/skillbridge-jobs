@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillBridge Jobs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#app" aria-label="SkillBridge Jobs home">
+        <span class="brand-mark">SB</span>
+        <span>SkillBridge Jobs</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#matches">Matches</a>
+        <a href="#filters">Filters</a>
+        <a href="#profile">Profile</a>
+      </nav>
+    </header>
+
+    <main id="app">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow">Resume based job matching</p>
+            <h1 id="page-title">Find roles that fit your skills, experience, salary goal, and location.</h1>
+            <p>
+              Upload or paste your resume text. The Python backend detects your skills and experience, then ranks jobs with clear match reasons.
+            </p>
+          </div>
+          <img src="assets/job-match-dashboard.png" alt="Illustration of a resume matching dashboard with job cards and skill tags">
+        </div>
+
+        <section class="panel upload-panel" aria-labelledby="upload-title">
+          <div>
+            <p class="section-kicker">Step 1</p>
+            <h2 id="upload-title">Add Resume</h2>
+          </div>
+          <label class="dropzone" for="resumeFile">
+            <input id="resumeFile" type="file" accept=".txt,.md,.pdf,.doc,.docx">
+            <span class="drop-icon" aria-hidden="true">+</span>
+            <strong>Upload resume file</strong>
+            <small>Best with .txt or pasted text. PDF and DOC uploads may need paste review.</small>
+          </label>
+          <label class="resume-text-label" for="resumeText">Resume text</label>
+          <textarea id="resumeText" rows="10" spellcheck="true" placeholder="Paste resume text here, for example: JavaScript, React, Node.js, 3 years experience, Bangalore..."></textarea>
+          <div class="actions">
+            <button class="primary" id="analyzeBtn" type="button">Analyze Resume</button>
+            <button class="secondary" id="sampleBtn" type="button">Use Sample Resume</button>
+          </div>
+        </section>
+
+        <section id="filters" class="panel filters-panel" aria-labelledby="filters-title">
+          <div>
+            <p class="section-kicker">Step 2</p>
+            <h2 id="filters-title">Choose Filters</h2>
+          </div>
+          <div class="filter-grid">
+            <label>
+              Location
+              <select id="locationFilter">
+                <option value="any">Any location</option>
+              </select>
+            </label>
+            <label>
+              Minimum salary
+              <span class="range-row">
+                <input id="salaryFilter" type="range" min="0" max="4500000" step="100000" value="0">
+                <output id="salaryValue" for="salaryFilter">Any</output>
+              </span>
+            </label>
+            <label class="toggle">
+              <input id="remoteFilter" type="checkbox">
+              <span>Remote jobs only</span>
+            </label>
+          </div>
+        </section>
+
+        <section id="profile" class="panel profile-panel" aria-labelledby="profile-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Detected profile</p>
+              <h2 id="profile-title">Candidate Signals</h2>
+            </div>
+            <span id="experienceBadge" class="badge">0 years</span>
+          </div>
+          <div class="metric-row">
+            <div>
+              <strong id="skillCount">0</strong>
+              <span>skills found</span>
+            </div>
+            <div>
+              <strong id="jobCount">0</strong>
+              <span>jobs available</span>
+            </div>
+            <div>
+              <strong id="bestScore">0%</strong>
+              <span>best match</span>
+            </div>
+          </div>
+          <div id="skillTags" class="tags" aria-live="polite">
+            <span class="empty-state">Analyze a resume to see skill tags.</span>
+          </div>
+        </section>
+
+        <section id="matches" class="matches-panel" aria-labelledby="matches-title">
+          <div class="matches-heading">
+            <div>
+              <p class="section-kicker">Step 3</p>
+              <h2 id="matches-title">Recommended Jobs</h2>
+            </div>
+            <p id="resultSummary">Upload a resume to rank jobs.</p>
+          </div>
+          <div id="jobsList" class="jobs-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
